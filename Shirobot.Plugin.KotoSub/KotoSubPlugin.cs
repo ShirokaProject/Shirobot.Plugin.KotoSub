@@ -24,6 +24,9 @@ public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>
     private StateStore? _store;
     private KotoSubComposition? _app;
     private readonly SemaphoreSlim _reloadLock = new(1, 1);
+    private readonly object _clientLock = new();
+    private readonly List<HttpClient> _retiredClients = [];
+    private string? _activeProxy;
 
     public override string Name => "KotoSub";
 
@@ -31,6 +34,7 @@ public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>
     {
         cancellationToken.ThrowIfCancellationRequested();
         _config = current;
+        ApplyProxyIfChanged(current.Proxy);
         BotLog.Info("[KotoSub] 配置已热重载。");
         return Task.CompletedTask;
     }
@@ -57,14 +61,13 @@ public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>
 
         _store = new StateStore(Path.GetDirectoryName(Context.Config.ConfigPath) ?? AppContext.BaseDirectory);
         var state = _store.Load();
-        _http = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
-        _feedHttp = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
-        {
-            Timeout = Timeout.InfiniteTimeSpan
-        };
+        ApplyProxyIfChanged(_config.Proxy);
 
         _app = KotoSubComposition.Create(new CompositionOptions(
-            Context, () => _config, SaveConfig, ReloadAsync, _http, _feedHttp, _store, state, Context.Render));
+            Context, () => _config, SaveConfig, ReloadAsync,
+            () => _http ?? throw new InvalidOperationException("KotoSub HTTP 客户端尚未初始化。"),
+            () => _feedHttp ?? throw new InvalidOperationException("KotoSub HTTP 客户端尚未初始化。"),
+            _store, state, Context.Render));
         _app.Poll.Start();
 
         BotLog.Success(
@@ -103,10 +106,16 @@ public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>
                 _app = null;
             }
 
-            _http?.Dispose();
-            _http = null;
-            _feedHttp?.Dispose();
-            _feedHttp = null;
+            lock (_clientLock)
+            {
+                _http?.Dispose();
+                _http = null;
+                _feedHttp?.Dispose();
+                _feedHttp = null;
+                foreach (var client in _retiredClients) client.Dispose();
+                _retiredClients.Clear();
+                _activeProxy = null;
+            }
             BotLog.Info("[KotoSub] 已卸载。");
         }
         finally
@@ -149,6 +158,34 @@ public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>
     private void SaveConfig(KotoSubConfig updated)
     {
         _config = updated;
+        ApplyProxyIfChanged(updated.Proxy);
         Context.Config.Save(_config);
+    }
+
+    /// <summary>Swaps in clients for a changed proxy without interrupting the poll loop; old clients stay alive for in-flight requests.</summary>
+    private void ApplyProxyIfChanged(string? proxy)
+    {
+        if (!ProxyHttpClientFactory.TryValidate(proxy, out var normalized))
+        {
+            BotLog.Warning($"[KotoSub] 代理地址无效，已改用系统默认代理: {proxy}");
+            normalized = string.Empty;
+        }
+
+        lock (_clientLock)
+        {
+            if (string.Equals(normalized, _activeProxy, StringComparison.Ordinal)) return;
+
+            var nextHttp = ProxyHttpClientFactory.CreateClient(normalized, allowAutoRedirect: true);
+            var nextFeedHttp = ProxyHttpClientFactory.CreateClient(normalized, allowAutoRedirect: false);
+            if (_http is not null) _retiredClients.Add(_http);
+            if (_feedHttp is not null) _retiredClients.Add(_feedHttp);
+            _http = nextHttp;
+            _feedHttp = nextFeedHttp;
+            _activeProxy = normalized;
+        }
+
+        BotLog.Info(normalized.Length == 0
+            ? "[KotoSub] 已使用系统默认代理。"
+            : "[KotoSub] HTTP 代理配置已应用。");
     }
 }

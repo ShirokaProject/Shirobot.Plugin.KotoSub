@@ -30,6 +30,9 @@ allow_private_urls = false
 # HTTP User-Agent。
 user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
+# 代理地址（如 http://127.0.0.1:7890，支持 http/https/socks）；留空使用系统或环境变量代理。
+proxy = ""
+
 # 每个 feed 已推送 GUID 的最大保留数量（环形）。
 last_seen_capacity = 100
 

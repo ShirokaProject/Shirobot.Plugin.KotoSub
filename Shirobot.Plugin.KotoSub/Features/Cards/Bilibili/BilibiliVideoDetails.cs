@@ -8,7 +8,7 @@ using ShiroBot.SDK.Plugin;
 namespace Shirobot.Plugin.KotoSub.Features.Cards.Bilibili;
 
 /// <summary>Reads view/like/coin counts for a video from Bilibili's public detail endpoint (cached briefly).</summary>
-internal sealed partial class BilibiliVideoDetails(HttpClient http)
+internal sealed partial class BilibiliVideoDetails(Func<HttpClient> getHttpClient)
 {
     private static readonly TimeSpan CacheLifetime = TimeSpan.FromMinutes(10);
     private readonly ConcurrentDictionary<string, (CardDataSupplement Data, DateTimeOffset ExpiresAt)> _cache = new();
@@ -35,7 +35,7 @@ internal sealed partial class BilibiliVideoDetails(HttpClient http)
             request.Headers.Referrer = new Uri("https://www.bilibili.com/");
             request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
+            using var response = await getHttpClient().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
                 .ConfigureAwait(false);
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync(timeout.Token).ConfigureAwait(false);

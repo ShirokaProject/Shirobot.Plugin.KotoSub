@@ -6,8 +6,8 @@ namespace Shirobot.Plugin.KotoSub.Tests;
 public sealed class SourceAndCardRoutingTests
 {
     private static readonly SourceCatalog Sources =
-        DefaultSources.Create(new RssFetcher(new HttpClient(), () => new KotoSubConfig()));
-    private static readonly CardCatalog Cards = DefaultCardStyles.Create(new HttpClient());
+        DefaultSources.Create(new RssFetcher(() => new HttpClient(), () => new KotoSubConfig()));
+    private static readonly CardCatalog Cards = DefaultCardStyles.Create(() => new HttpClient());
 
     [Theory]
     [InlineData("https://github.com/owner/repo", "https://github.com/owner/repo/commits.atom", "owner")]
@@ -92,7 +92,7 @@ public sealed class SourceAndCardRoutingTests
     public async Task MissingRendererFallsBackToTextWithArticleLink()
     {
         using var http = new HttpClient();
-        var text = new ItemText(new ImageEmbedder(http), null, () => new KotoSubConfig { EnableRenderedCards = true });
+        var text = new ItemText(new ImageEmbedder(() => http), null, () => new KotoSubConfig { EnableRenderedCards = true });
         var segments = await text.BuildSegmentsAsync(
             new SubscriptionTarget { Id = "blog" }, Item("https://example.org/post"), false, CancellationToken.None);
         var body = Assert.Single(segments.OfType<TextSegment>()).Text;

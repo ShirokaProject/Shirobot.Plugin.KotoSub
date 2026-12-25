@@ -34,6 +34,23 @@ internal static class ConfigKeys
             c.UserAgent = v;
             return true;
         }),
+        new ConfigKey("proxy", ["代理"], "<url>|off",
+            c => string.IsNullOrWhiteSpace(c.Proxy) ? "(系统默认)" : c.Proxy, (c, v) =>
+            {
+                var text = v.Trim();
+                if (text.Equals("off", StringComparison.OrdinalIgnoreCase) ||
+                    text.Equals("none", StringComparison.OrdinalIgnoreCase) ||
+                    text.Equals("clear", StringComparison.OrdinalIgnoreCase) ||
+                    text is "关闭" or "清空" or "取消")
+                {
+                    c.Proxy = string.Empty;
+                    return true;
+                }
+
+                if (!ProxyHttpClientFactory.TryValidate(text, out var normalized)) return false;
+                c.Proxy = normalized;
+                return true;
+            }),
         Count("last_seen_capacity", [], c => c.LastSeenCapacity, (c, v) => c.LastSeenCapacity = v),
         Count("backoff_max_seconds", ["backoff_max"], c => c.BackoffMaxSeconds, (c, v) => c.BackoffMaxSeconds = v)
     ];
