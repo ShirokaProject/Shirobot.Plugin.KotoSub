@@ -17,5 +17,5 @@ internal sealed class CardRecipe<TControl>(string variantId) : ICardRecipe
 
     public Task<byte[]> RenderAsync(IAvaloniaRenderContext renderer, CardViewModel model,
         CancellationToken cancellationToken) =>
-        renderer.RenderControlPngAsync<TControl>(model, new ControlRenderOptions(Dpi: 192), cancellationToken);
+        renderer.RenderControlPngAsync<TControl>(model, CardRenderSettings.Options, cancellationToken);
 }

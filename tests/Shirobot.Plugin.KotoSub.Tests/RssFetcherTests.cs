@@ -21,7 +21,7 @@ public sealed class RssFetcherTests
             };
         })) { Timeout = Timeout.InfiniteTimeSpan };
         var config = new KotoSubConfig { AllowPrivateUrls = true };
-        var fetcher = new RssFetcher(http, () => config);
+        var fetcher = new RssFetcher(() => http, () => config);
         var modified = new DateTimeOffset(2026, 9, 1, 0, 0, 0, TimeSpan.Zero);
 
         var result = await fetcher.FetchAsync(
@@ -47,7 +47,7 @@ public sealed class RssFetcherTests
             };
         })) { Timeout = Timeout.InfiniteTimeSpan };
         var config = new KotoSubConfig { AllowPrivateUrls = false };
-        var fetcher = new RssFetcher(http, () => config);
+        var fetcher = new RssFetcher(() => http, () => config);
 
         var error = await Assert.ThrowsAsync<InvalidOperationException>(
             () => fetcher.FetchAsync("https://8.8.8.8/feed", CancellationToken.None));
@@ -74,7 +74,7 @@ public sealed class RssFetcherTests
             };
         })) { Timeout = Timeout.InfiniteTimeSpan };
         var config = new KotoSubConfig { AllowPrivateUrls = true };
-        var fetcher = new RssFetcher(http, () => config);
+        var fetcher = new RssFetcher(() => http, () => config);
 
         var result = await fetcher.FetchAsync("https://example.test/feed", CancellationToken.None);
 

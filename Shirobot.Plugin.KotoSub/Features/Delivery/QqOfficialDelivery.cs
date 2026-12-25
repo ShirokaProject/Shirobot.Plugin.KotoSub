@@ -10,8 +10,6 @@ namespace Shirobot.Plugin.KotoSub.Features.Delivery;
 /// </summary>
 internal sealed class QqOfficialDelivery(IBotContext context, Func<KotoSubConfig> config, CardRenderer? cards)
 {
-    private const string CardFileName = "kotosub-card.png";
-
     /// <summary>False when this chat is not served by the QQ official API; the caller then sends generically.</summary>
     public async Task<bool> TrySendAsync(
         SubscriberKey subscriber, string alias, SubscriptionTarget feed, UpdateEvent item, string? replyTo,
@@ -50,8 +48,8 @@ internal sealed class QqOfficialDelivery(IBotContext context, Func<KotoSubConfig
         IQOfficialMessageApi official, QOfficialMessageTarget target, QOfficialMessageReply? reply,
         SubscriberKey subscriber, SubscriptionTarget feed, UpdateEvent item, bool includeImage, CancellationToken cancellationToken)
     {
-        var png = await cards!.TryRenderAsync(feed, item, includeImage, cancellationToken).ConfigureAwait(false);
-        if (png is not { Length: > 0 })
+        var card = await cards!.TryRenderAsync(feed, item, includeImage, cancellationToken).ConfigureAwait(false);
+        if (card is not { Bytes.Length: > 0 })
         {
             BotLog.Warning($"[KotoSub] QQ 卡片渲染无结果 feed={feed.Id}，回退 Markdown。");
             return false;
@@ -63,11 +61,11 @@ internal sealed class QqOfficialDelivery(IBotContext context, Func<KotoSubConfig
               (item.Published?.ToLocalTime().ToString("yyyy-MM-dd HH:mm") ?? "未知");
         try
         {
-            var captionSent = await SendImageAsync(official, target, reply, png, caption, cancellationToken);
+            var captionSent = await SendImageAsync(official, target, reply, card.Bytes, card.FileName, caption, cancellationToken);
             if (!captionSent && !string.IsNullOrWhiteSpace(caption))
                 await official.SendAsync(target, QOfficialMessage.Text(caption), reply, cancellationToken)
                     .ConfigureAwait(false);
-            BotLog.Info($"[KotoSub] QQ 卡片已上传发送 feed={feed.Id} bytes={png.Length} " +
+            BotLog.Info($"[KotoSub] QQ 卡片已上传发送 feed={feed.Id} bytes={card.Bytes.Length} format={card.Extension} " +
                         $"caption={captionSent} target={subscriber.Format()}");
             return true;
         }
@@ -86,26 +84,26 @@ internal sealed class QqOfficialDelivery(IBotContext context, Func<KotoSubConfig
     /// <summary>Sends the image, with the caption attached when the platform allows it. Returns true if it did.</summary>
     private static async Task<bool> SendImageAsync(
         IQOfficialMessageApi official, QOfficialMessageTarget target, QOfficialMessageReply? reply,
-        byte[] png, string? caption, CancellationToken cancellationToken)
+        byte[] imageBytes, string fileName, string? caption, CancellationToken cancellationToken)
     {
-        await using var image = new MemoryStream(png, writable: false);
+        await using var image = new MemoryStream(imageBytes, writable: false);
         if (string.IsNullOrWhiteSpace(caption))
         {
-            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, CardFileName),
+            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, fileName),
                 reply, cancellationToken).ConfigureAwait(false);
             return false;
         }
 
         try
         {
-            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, CardFileName, caption),
+            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, fileName, caption),
                 reply, cancellationToken).ConfigureAwait(false);
             return true;
         }
         catch (NotSupportedException)
         {
             image.Position = 0;
-            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, CardFileName),
+            await official.SendAsync(target, QOfficialMessage.Media(QOfficialMediaType.Image, image, fileName),
                 reply, cancellationToken).ConfigureAwait(false);
             return false;
         }

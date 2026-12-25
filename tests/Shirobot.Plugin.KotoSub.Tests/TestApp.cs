@@ -8,5 +8,5 @@ internal static class TestApp
     public static KotoSubComposition Create(
         string directory, SubState state, KotoSubConfig config, HttpClient http, IBotContext? bot = null) =>
         KotoSubComposition.Create(new CompositionOptions(
-            bot!, () => config, _ => { }, () => Task.CompletedTask, http, http, new StateStore(directory), state));
+            bot!, () => config, _ => { }, () => Task.CompletedTask, () => http, () => http, new StateStore(directory), state));
 }

@@ -28,6 +28,8 @@ public sealed class KotoSubConfig
     [ConfigField("获取订阅源时发送的 HTTP User-Agent 请求头。", Label = "请求 User-Agent")]
     public string UserAgent { get; set; } =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+    [ConfigField("访问订阅源、图片和卡片时使用的代理地址，例如 http://127.0.0.1:7890；支持 http/https/socks，留空使用系统或环境变量代理。", Label = "代理地址")]
+    public string Proxy { get; set; } = string.Empty;
     [ConfigField("每个订阅源保留的已见文章 ID 数量，用于避免重复推送。", Label = "已读文章缓存数量")]
     public int LastSeenCapacity { get; set; } = 100;
     [ConfigField("订阅源连续获取失败时退避等待的最长时间。", Label = "失败重试最大间隔（秒）")]

@@ -11,3 +11,5 @@ state.json
 *.cache
 *.swp
 .DS_Store
+
+release/

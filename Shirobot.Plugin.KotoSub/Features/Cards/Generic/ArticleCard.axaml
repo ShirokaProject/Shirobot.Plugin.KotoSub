@@ -3,74 +3,137 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.Generic.ArticleCard">
-  <Border Width="920" Background="{DynamicResource M3CardBg}"
-          BorderBrush="{DynamicResource M3CardBorder}" BorderThickness="1"
-          CornerRadius="24" Padding="32" ClipToBounds="True">
-    <Border.Resources>
-      <ResourceDictionary>
-        <ResourceDictionary.ThemeDictionaries>
-          <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="M3CardBg" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="M3CardBorder" Color="#E7E0EC" />
-            <SolidColorBrush x:Key="M3TextPrimary" Color="#1D1B20" />
-            <SolidColorBrush x:Key="M3TextSecondary" Color="#49454F" />
-            <SolidColorBrush x:Key="M3TextMuted" Color="#79747E" />
-            <SolidColorBrush x:Key="M3AvatarBg" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3AvatarIcon" Color="#49454F" />
-            <SolidColorBrush x:Key="M3AccentBg" Color="#ECE6F0" />
-            <SolidColorBrush x:Key="M3AccentText" Color="#49454F" />
-            <SolidColorBrush x:Key="M3MediaPlaceholder" Color="#E6E0E9" />
-          </ResourceDictionary>
-          <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="M3CardBg" Color="#1D1B20" />
-            <SolidColorBrush x:Key="M3CardBorder" Color="#49454F" />
-            <SolidColorBrush x:Key="M3TextPrimary" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3TextSecondary" Color="#CAC4D0" />
-            <SolidColorBrush x:Key="M3TextMuted" Color="#938F99" />
-            <SolidColorBrush x:Key="M3AvatarBg" Color="#36343B" />
-            <SolidColorBrush x:Key="M3AvatarIcon" Color="#CAC4D0" />
-            <SolidColorBrush x:Key="M3AccentBg" Color="#2B2930" />
-            <SolidColorBrush x:Key="M3AccentText" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3MediaPlaceholder" Color="#2B2930" />
-          </ResourceDictionary>
-        </ResourceDictionary.ThemeDictionaries>
-      </ResourceDictionary>
-    </Border.Resources>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="CardSurfaceHigh" Color="#ECEAF4" />
+          <SolidColorBrush x:Key="CardSurfaceLow" Color="#F8F6FC" />
+          <SolidColorBrush x:Key="CardSurfaceHighest" Color="#E4E1EC" />
+          <SolidColorBrush x:Key="CardTextPrimary" Color="#1B1B21" />
+          <SolidColorBrush x:Key="CardTextSecondary" Color="#47464F" />
+          <SolidColorBrush x:Key="CardPrimary" Color="#4C56AF" />
+          <SolidColorBrush x:Key="CardOnPrimary" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="CardPrimaryContainer" Color="#E0E0FF" />
+          <SolidColorBrush x:Key="CardOnPrimaryContainer" Color="#00006E" />
+          <LinearGradientBrush x:Key="CardCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#001B1B21" Offset="0" />
+            <GradientStop Color="#991B1B21" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="CardBadgeBackground" Color="#F0FFFFFF" />
+          <SolidColorBrush x:Key="CardBadgeBorder" Color="#80FFFFFF" />
+          <SolidColorBrush x:Key="CardBadgeText" Color="#1B1B21" />
+          <LinearGradientBrush x:Key="CardBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#E0E0FF" Offset="0" />
+            <GradientStop Color="#ECEAF4" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="CardSurfaceHigh" Color="#1B1B21" />
+          <SolidColorBrush x:Key="CardSurfaceLow" Color="#25242B" />
+          <SolidColorBrush x:Key="CardSurfaceHighest" Color="#35343A" />
+          <SolidColorBrush x:Key="CardTextPrimary" Color="#E4E1E9" />
+          <SolidColorBrush x:Key="CardTextSecondary" Color="#C7C5D0" />
+          <SolidColorBrush x:Key="CardPrimary" Color="#BDC2FF" />
+          <SolidColorBrush x:Key="CardOnPrimary" Color="#1A247E" />
+          <SolidColorBrush x:Key="CardPrimaryContainer" Color="#343D96" />
+          <SolidColorBrush x:Key="CardOnPrimaryContainer" Color="#E0E0FF" />
+          <LinearGradientBrush x:Key="CardCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00000000" Offset="0" />
+            <GradientStop Color="#B3000000" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="CardBadgeBackground" Color="#CC1B1B21" />
+          <SolidColorBrush x:Key="CardBadgeBorder" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="CardBadgeText" Color="#F2F0F7" />
+          <LinearGradientBrush x:Key="CardBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#343D96" Offset="0" />
+            <GradientStop Color="#25242B" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
 
-    <StackPanel Spacing="22">
-      <Grid ColumnDefinitions="Auto,*,Auto">
-        <Border Width="76" Height="76" CornerRadius="38" Background="{DynamicResource M3AvatarBg}"
-                ClipToBounds="True" IsVisible="{Binding HasAvatar}">
-          <Image Source="{Binding Avatar}" Stretch="UniformToFill" />
-        </Border>
-        <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Spacing="4">
-          <TextBlock Text="{Binding FeedName}" FontSize="21" FontWeight="SemiBold"
-                     Foreground="{DynamicResource M3TextPrimary}" TextWrapping="Wrap" />
-          <TextBlock Text="{Binding SitePlatformName}" FontSize="14" Foreground="{DynamicResource M3TextMuted}" />
-        </StackPanel>
-        <Border Grid.Column="2" Background="{DynamicResource M3AccentBg}" CornerRadius="10"
-                Padding="12,7" VerticalAlignment="Center">
-          <TextBlock Text="RSS" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource M3AccentText}" />
-        </Border>
-      </Grid>
-
-      <TextBlock Text="{Binding Title}" FontSize="36" FontWeight="Bold"
-                 Foreground="{DynamicResource M3TextPrimary}" TextWrapping="Wrap" LineHeight="46" />
-
-      <Border CornerRadius="18" Background="{DynamicResource M3MediaPlaceholder}"
-              ClipToBounds="True" IsVisible="{Binding HasCover}">
-        <Image Source="{Binding Cover}" MaxHeight="820" Stretch="Uniform" HorizontalAlignment="Center" />
+  <Border Width="360" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource CardSurfaceHigh}">
+    <StackPanel>
+      <Border Height="192" IsVisible="{Binding HasCover}" ClipToBounds="True"
+              Background="{DynamicResource CardSurfaceHighest}">
+        <Grid>
+          <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+          <Border Background="{DynamicResource CardCoverFade}" VerticalAlignment="Bottom" Height="72" />
+          <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="8,5,10,5" CornerRadius="10"
+                  Background="{DynamicResource CardBadgeBackground}" BorderBrush="{DynamicResource CardBadgeBorder}"
+                  BorderThickness="0.75">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource CardPrimary}">
+                <TextBlock Text="{Binding PlatformInitial}" FontSize="10" FontWeight="Bold"
+                           Foreground="{DynamicResource CardOnPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="{Binding SourceName}" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource CardBadgeText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Grid>
       </Border>
 
-      <TextBlock Text="{Binding Description}" FontSize="20" LineHeight="32"
-                 Foreground="{DynamicResource M3TextSecondary}" TextWrapping="Wrap" />
+      <Border Height="104" IsVisible="{Binding NoCover}" Background="{DynamicResource CardBandGradient}">
+        <Grid Margin="16">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource CardPrimaryContainer}"
+                  HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="{Binding PlatformInitial}" FontSize="20" FontWeight="Bold"
+                       Foreground="{DynamicResource CardOnPrimaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="{Binding SourceName}" FontSize="14" FontWeight="Bold"
+                       Foreground="{DynamicResource CardTextPrimary}" HorizontalAlignment="Right" />
+            <TextBlock Text="{Binding FeedName}" FontSize="11" Foreground="{DynamicResource CardTextSecondary}"
+                       HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+          </StackPanel>
+        </Grid>
+      </Border>
 
-      <WrapPanel IsVisible="{Binding HasTags}" ItemSpacing="8" LineSpacing="8">
-        <Border Background="{DynamicResource M3AccentBg}" CornerRadius="10" Padding="11,6">
-          <TextBlock Text="{Binding TagsText}" FontSize="13" FontWeight="SemiBold"
-                     Foreground="{DynamicResource M3AccentText}" TextWrapping="Wrap" />
-        </Border>
-      </WrapPanel>
+      <Border Margin="0,-20,0,0" CornerRadius="20,20,0,0" Background="{DynamicResource CardSurfaceLow}">
+        <StackPanel Spacing="10" Margin="14,16,14,14">
+          <TextBlock Text="{Binding Title}" FontSize="16" LineHeight="22" FontWeight="SemiBold"
+                     Foreground="{DynamicResource CardTextPrimary}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="12" LineHeight="18"
+                     Foreground="{DynamicResource CardTextSecondary}" TextWrapping="Wrap" MaxLines="4"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasTags}" Text="{Binding TagsText}" FontSize="11" FontWeight="SemiBold"
+                     Foreground="{DynamicResource CardPrimary}" TextTrimming="CharacterEllipsis" />
+          <Grid IsVisible="{Binding HasAuthor}" ColumnDefinitions="Auto,*" Margin="0,2,0,0">
+            <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource CardPrimaryContainer}"
+                    ClipToBounds="True">
+              <Grid>
+                <TextBlock Text="{Binding AuthorInitial}" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource CardOnPrimaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+              </Grid>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Text="{Binding AuthorName}" FontSize="13" FontWeight="SemiBold"
+                         Foreground="{DynamicResource CardTextPrimary}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding SitePlatformName}" FontSize="11" Foreground="{DynamicResource CardTextSecondary}"
+                         TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource CardSurfaceHigh}">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="16,10,0,10">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource CardPrimary}" VerticalAlignment="Center">
+            <TextBlock Text="{Binding PlatformInitial}" FontSize="10" FontWeight="Bold"
+                       Foreground="{DynamicResource CardOnPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="{Binding SourceName}" FontSize="12" FontWeight="SemiBold"
+                     Foreground="{DynamicResource CardTextPrimary}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="11"
+                   Foreground="{DynamicResource CardTextSecondary}" VerticalAlignment="Center" Margin="8,8,16,8"
+                   IsVisible="{Binding HasPublishedText}" />
+      </Grid>
     </StackPanel>
   </Border>
 </UserControl>

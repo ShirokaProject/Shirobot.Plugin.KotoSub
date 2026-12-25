@@ -7,7 +7,7 @@ using ShiroBot.SDK.Plugin;
 namespace Shirobot.Plugin.KotoSub.Features.Cards;
 
 /// <summary>Downloads optional card covers.</summary>
-internal sealed class CardMediaLoader(HttpClient http, Func<KotoSubConfig> configAccessor)
+internal sealed class CardMediaLoader(Func<HttpClient> getHttpClient, Func<KotoSubConfig> configAccessor)
 {
     private const int MaxBytes = 4 * 1024 * 1024;
     private const int MaxHtmlBytes = 1024 * 1024;
@@ -32,7 +32,7 @@ internal sealed class CardMediaLoader(HttpClient http, Func<KotoSubConfig> confi
             using var request = new HttpRequestMessage(HttpMethod.Get, origin);
             request.Headers.TryAddWithoutValidation("User-Agent", configAccessor().UserAgent);
             request.Headers.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5");
-            using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
+            using var response = await getHttpClient().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, timeout.Token)
                 .ConfigureAwait(false);
 
             if (response.IsSuccessStatusCode && response.Content.Headers.ContentLength is not > MaxHtmlBytes)
@@ -97,7 +97,7 @@ internal sealed class CardMediaLoader(HttpClient http, Func<KotoSubConfig> confi
                 using var request = new HttpRequestMessage(HttpMethod.Get, current);
                 request.Headers.TryAddWithoutValidation("User-Agent", configAccessor().UserAgent);
                 request.Headers.TryAddWithoutValidation("Accept", "image/avif,image/webp,image/apng,image/*;q=0.8");
-                using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
+                using var response = await getHttpClient().SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
                     timeout.Token).ConfigureAwait(false);
                 if ((int)response.StatusCode is 301 or 302 or 303 or 307 or 308 &&
                     response.Headers.Location is { } location)

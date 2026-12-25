@@ -8,13 +8,13 @@ namespace Shirobot.Plugin.KotoSub.Features.Sources.Rss;
 internal sealed class RssFetcher
 {
 
-    private readonly HttpClient _httpClient;
+    private readonly Func<HttpClient> _getHttpClient;
     private readonly Func<KotoSubConfig> _configAccessor;
     private KotoSubConfig Config => _configAccessor();
 
-    public RssFetcher(HttpClient httpClient, Func<KotoSubConfig> configAccessor)
+    public RssFetcher(Func<HttpClient> getHttpClient, Func<KotoSubConfig> configAccessor)
     {
-        _httpClient = httpClient;
+        _getHttpClient = getHttpClient;
         _configAccessor = configAccessor;
     }
 
@@ -102,7 +102,7 @@ internal sealed class RssFetcher
                 request.Headers.IfModifiedSince = lastModified;
 
             setStage("HTTP 请求");
-            var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            var response = await _getHttpClient().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
             if ((int)response.StatusCode is 301 or 302 or 303 or 307 or 308 &&
                 response.Headers.Location is { } location)
             {

@@ -11,11 +11,11 @@ internal sealed class ImageEmbedder
     private const int MaxBytes = 8 * 1024 * 1024;
     private const int TimeoutSeconds = 15;
 
-    private readonly HttpClient _httpClient;
+    private readonly Func<HttpClient> _getHttpClient;
 
-    public ImageEmbedder(HttpClient httpClient)
+    public ImageEmbedder(Func<HttpClient> getHttpClient)
     {
-        _httpClient = httpClient;
+        _getHttpClient = getHttpClient;
     }
 
     public async Task<ImageSegment?> TryBuildAsync(string url, CancellationToken cancellationToken)
@@ -46,7 +46,7 @@ internal sealed class ImageEmbedder
             cts.CancelAfter(TimeSpan.FromSeconds(TimeoutSeconds));
 
             using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-            using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cts.Token);
+            using var response = await _getHttpClient().SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cts.Token);
             if (!response.IsSuccessStatusCode)
             {
                 BotLog.Warning($"[KotoSub] 下载图片失败 {url}: HTTP {(int)response.StatusCode}");

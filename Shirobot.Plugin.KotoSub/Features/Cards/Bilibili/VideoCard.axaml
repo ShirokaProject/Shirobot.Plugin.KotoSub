@@ -3,167 +3,208 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.Bilibili.VideoCard">
-  <Border Width="500" Background="{DynamicResource M3CardBg}"
-          BorderBrush="{DynamicResource M3CardBorder}" BorderThickness="1"
-          CornerRadius="24" Padding="18" ClipToBounds="True">
-    <Border.Resources>
-      <ResourceDictionary>
-        <ResourceDictionary.ThemeDictionaries>
-          <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="M3CardBg" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="M3CardBorder" Color="#E7E0EC" />
-            <SolidColorBrush x:Key="M3TextPrimary" Color="#1D1B20" />
-            <SolidColorBrush x:Key="M3TextSecondary" Color="#49454F" />
-            <SolidColorBrush x:Key="M3TextMuted" Color="#79747E" />
-            <SolidColorBrush x:Key="M3AvatarBg" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3AvatarIcon" Color="#49454F" />
-            <SolidColorBrush x:Key="M3PlayBadgeBg" Color="#DCE2F9" />
-            <SolidColorBrush x:Key="M3PlayBadgeText" Color="#001847" />
-            <SolidColorBrush x:Key="M3BadgeBg" Color="#ECE6F0" />
-            <SolidColorBrush x:Key="M3BadgeText" Color="#49454F" />
-            <SolidColorBrush x:Key="M3BrandBadgeBg" Color="#FFD8E4" />
-            <SolidColorBrush x:Key="M3BrandBadgeText" Color="#633B48" />
-            <SolidColorBrush x:Key="M3MediaPlaceholder" Color="#E6E0E9" />
-          </ResourceDictionary>
-          <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="M3CardBg" Color="#1D1B20" />
-            <SolidColorBrush x:Key="M3CardBorder" Color="#49454F" />
-            <SolidColorBrush x:Key="M3TextPrimary" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3TextSecondary" Color="#CAC4D0" />
-            <SolidColorBrush x:Key="M3TextMuted" Color="#938F99" />
-            <SolidColorBrush x:Key="M3AvatarBg" Color="#36343B" />
-            <SolidColorBrush x:Key="M3AvatarIcon" Color="#CAC4D0" />
-            <SolidColorBrush x:Key="M3PlayBadgeBg" Color="#283556" />
-            <SolidColorBrush x:Key="M3PlayBadgeText" Color="#DBE2F9" />
-            <SolidColorBrush x:Key="M3BadgeBg" Color="#2B2930" />
-            <SolidColorBrush x:Key="M3BadgeText" Color="#E6E0E9" />
-            <SolidColorBrush x:Key="M3BrandBadgeBg" Color="#4A2532" />
-            <SolidColorBrush x:Key="M3BrandBadgeText" Color="#FFB0C8" />
-            <SolidColorBrush x:Key="M3MediaPlaceholder" Color="#2B2930" />
-          </ResourceDictionary>
-        </ResourceDictionary.ThemeDictionaries>
-      </ResourceDictionary>
-    </Border.Resources>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="BiliSurfaceHigh" Color="#FCE8EE" />
+          <SolidColorBrush x:Key="BiliSurfaceLow" Color="#FFF8FA" />
+          <SolidColorBrush x:Key="BiliSurfaceHighest" Color="#F2DDE4" />
+          <SolidColorBrush x:Key="BiliTextPrimary" Color="#2B1A20" />
+          <SolidColorBrush x:Key="BiliTextSecondary" Color="#5C3F49" />
+          <SolidColorBrush x:Key="BiliPrimary" Color="#BF3B65" />
+          <SolidColorBrush x:Key="BiliOnPrimary" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BiliPrimaryContainer" Color="#FFD9E2" />
+          <SolidColorBrush x:Key="BiliOnPrimaryContainer" Color="#3F0018" />
+          <SolidColorBrush x:Key="BiliSecondaryContainer" Color="#FFDDE7" />
+          <SolidColorBrush x:Key="BiliOnSecondaryContainer" Color="#3F1D28" />
+          <LinearGradientBrush x:Key="BiliCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#002B1A20" Offset="0" />
+            <GradientStop Color="#992B1A20" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="BiliBadgeBackground" Color="#F0FFFFFF" />
+          <SolidColorBrush x:Key="BiliBadgeBorder" Color="#80FFFFFF" />
+          <SolidColorBrush x:Key="BiliBadgeText" Color="#2B1A20" />
+          <LinearGradientBrush x:Key="BiliBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#FFD9E2" Offset="0" />
+            <GradientStop Color="#FCE8EE" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="BiliSurfaceHigh" Color="#2A1B21" />
+          <SolidColorBrush x:Key="BiliSurfaceLow" Color="#1F1519" />
+          <SolidColorBrush x:Key="BiliSurfaceHighest" Color="#3A262E" />
+          <SolidColorBrush x:Key="BiliTextPrimary" Color="#F7DDE5" />
+          <SolidColorBrush x:Key="BiliTextSecondary" Color="#D9BBC5" />
+          <SolidColorBrush x:Key="BiliPrimary" Color="#FFB1C8" />
+          <SolidColorBrush x:Key="BiliOnPrimary" Color="#64102E" />
+          <SolidColorBrush x:Key="BiliPrimaryContainer" Color="#8E1F46" />
+          <SolidColorBrush x:Key="BiliOnPrimaryContainer" Color="#FFD9E2" />
+          <SolidColorBrush x:Key="BiliSecondaryContainer" Color="#4B2C37" />
+          <SolidColorBrush x:Key="BiliOnSecondaryContainer" Color="#FFD9E2" />
+          <LinearGradientBrush x:Key="BiliCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00000000" Offset="0" />
+            <GradientStop Color="#B3000000" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="BiliBadgeBackground" Color="#CC2A1B21" />
+          <SolidColorBrush x:Key="BiliBadgeBorder" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="BiliBadgeText" Color="#FFF0F4" />
+          <LinearGradientBrush x:Key="BiliBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#5A2234" Offset="0" />
+            <GradientStop Color="#1F1519" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
 
-    <StackPanel Spacing="14">
-      <Grid ColumnDefinitions="Auto,*,Auto">
-        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-          <Border Width="42" Height="42" CornerRadius="21" Background="{DynamicResource M3AvatarBg}"
-                  ClipToBounds="True" IsVisible="{Binding HasAvatar}">
-            <Image Source="{Binding Avatar}" Stretch="UniformToFill" />
-          </Border>
-          <StackPanel VerticalAlignment="Center" Spacing="1">
-            <TextBlock Text="{Binding AuthorName}" FontSize="14" FontWeight="SemiBold"
-                       Foreground="{DynamicResource M3TextPrimary}" />
-            <TextBlock Text="Bilibili · 视频" FontSize="11" Foreground="{DynamicResource M3TextMuted}" />
-          </StackPanel>
-        </StackPanel>
-
-        <Border Grid.Column="2" Background="{DynamicResource M3BrandBadgeBg}" CornerRadius="8"
-                Padding="8,4" VerticalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <Path Data="M19 7h-3.17l1.59-1.59L16 4l-3 3h-2L8 4 6.59 5.41 8.17 7H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 11H5V9h14v9z M8 12.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zm8 0a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"
-                  Fill="{DynamicResource M3BrandBadgeText}" Stretch="Uniform" Width="13" Height="13"
-                  VerticalAlignment="Center" />
-            <TextBlock Text="视频" FontSize="11" FontWeight="SemiBold"
-                       Foreground="{DynamicResource M3BrandBadgeText}" />
-          </StackPanel>
-        </Border>
-      </Grid>
-
-      <Border Height="220" CornerRadius="16" Background="{DynamicResource M3MediaPlaceholder}"
-              ClipToBounds="True" IsVisible="{Binding HasCover}">
+  <Border Width="360" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource BiliSurfaceHigh}">
+    <StackPanel>
+      <Border Height="200" IsVisible="{Binding HasCover}" ClipToBounds="True"
+              Background="{DynamicResource BiliSurfaceHighest}">
         <Grid>
           <Image Source="{Binding Cover}" Stretch="UniformToFill" />
-          <Border Background="#99000000" CornerRadius="6" Padding="7,3"
-                  HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="10"
-                  IsVisible="{Binding HasDuration}">
+          <Border Background="{DynamicResource BiliCoverFade}" VerticalAlignment="Bottom" Height="70" />
+          <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="8,5,10,5" CornerRadius="10"
+                  Background="{DynamicResource BiliBadgeBackground}" BorderBrush="{DynamicResource BiliBadgeBorder}"
+                  BorderThickness="0.75">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource BiliPrimary}">
+                <TextBlock Text="B" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource BiliOnPrimary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="Bilibili · 视频" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource BiliBadgeText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+          <Border Background="#B3000000" CornerRadius="7" Padding="8,4" HorizontalAlignment="Right"
+                  VerticalAlignment="Bottom" Margin="12,12,12,32" IsVisible="{Binding HasDuration}">
             <StackPanel Orientation="Horizontal" Spacing="4">
-              <Path Data="M8 5v14l11-7z" Fill="White" Stretch="Uniform" Width="9" Height="9"
-                    VerticalAlignment="Center" />
-              <TextBlock Text="{Binding DurationText}" Foreground="White" FontSize="11"
-                         VerticalAlignment="Center" />
+              <Path Data="M8 5v14l11-7z" Fill="White" Stretch="Uniform" Width="9" Height="9" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding DurationText}" Foreground="White" FontSize="11" VerticalAlignment="Center" />
             </StackPanel>
           </Border>
         </Grid>
       </Border>
 
-      <StackPanel Spacing="6">
-        <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="Bold"
-                   Foreground="{DynamicResource M3TextPrimary}" TextWrapping="Wrap" LineHeight="22" />
-        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasCategory}">
-          <Path Data="M19 7h-3.17l1.59-1.59L16 4l-3 3h-2L8 4 6.59 5.41 8.17 7H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 11H5V9h14v9z"
-                Fill="{DynamicResource M3TextMuted}" Stretch="Uniform" Width="11" Height="11"
-                VerticalAlignment="Center" />
-          <TextBlock Text="{Binding CategoryText}" FontSize="11" Foreground="{DynamicResource M3TextMuted}" />
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasTags}">
-          <TextBlock Text="{Binding TagsText}" FontSize="11" Foreground="{DynamicResource M3TextMuted}"
+      <Border Height="104" IsVisible="{Binding NoCover}" Background="{DynamicResource BiliBandGradient}">
+        <Grid Margin="16">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource BiliPrimaryContainer}"
+                  HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Path Data="M8 5v14l11-7z" Fill="{DynamicResource BiliOnPrimaryContainer}" Stretch="Uniform"
+                  Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="3,0,0,0" />
+          </Border>
+          <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="Bilibili · 视频" FontSize="14" FontWeight="Bold"
+                       Foreground="{DynamicResource BiliTextPrimary}" HorizontalAlignment="Right" />
+            <TextBlock Text="{Binding FeedName}" FontSize="11" Foreground="{DynamicResource BiliTextSecondary}"
+                       HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Margin="0,-20,0,0" CornerRadius="20,20,0,0" Background="{DynamicResource BiliSurfaceLow}">
+        <StackPanel Spacing="10" Margin="14,16,14,14">
+          <TextBlock Text="{Binding Title}" FontSize="15" LineHeight="21" FontWeight="Bold"
+                     Foreground="{DynamicResource BiliTextPrimary}" TextWrapping="Wrap" MaxLines="2"
                      TextTrimming="CharacterEllipsis" />
-        </StackPanel>
-        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasPublishedDate}">
-          <Path Data="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"
-                Fill="{DynamicResource M3TextMuted}" Stretch="Uniform" Width="11" Height="11"
+
+          <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasCategory}">
+            <Path Data="M19 7h-3.17l1.59-1.59L16 4l-3 3h-2L8 4 6.59 5.41 8.17 7H5c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 11H5V9h14v9z"
+                Fill="{DynamicResource BiliTextSecondary}" Stretch="Uniform" Width="12" Height="12"
                 VerticalAlignment="Center" />
-          <TextBlock Text="{Binding PublishedDateText}" FontSize="11" Foreground="{DynamicResource M3TextMuted}" />
+            <TextBlock Text="{Binding CategoryText}" FontSize="11"
+                       Foreground="{DynamicResource BiliTextSecondary}" TextTrimming="CharacterEllipsis" MaxWidth="280" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="Auto,*" Margin="0,2,0,0">
+            <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource BiliPrimaryContainer}"
+                    ClipToBounds="True">
+              <Grid>
+                <TextBlock Text="{Binding AuthorInitial}" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnPrimaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+              </Grid>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Text="{Binding AuthorName}" FontSize="13" FontWeight="SemiBold"
+                         Foreground="{DynamicResource BiliTextPrimary}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding FeedName}" FontSize="11" Foreground="{DynamicResource BiliTextSecondary}"
+                         TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </Grid>
+
+          <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="12" LineHeight="18"
+                     Foreground="{DynamicResource BiliTextSecondary}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" />
+
+          <WrapPanel Margin="0,2,0,0" ItemSpacing="6" LineSpacing="6" IsVisible="{Binding HasVideoStats}">
+            <Border Background="{DynamicResource BiliPrimaryContainer}" CornerRadius="8" Padding="9,5"
+                    IsVisible="{Binding HasViewCount}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M8 5v14l11-7z" Fill="{DynamicResource BiliOnPrimaryContainer}" Stretch="Uniform"
+                      Width="10" Height="10" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ViewCountLabel}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnPrimaryContainer}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource BiliSecondaryContainer}" CornerRadius="8" Padding="9,5"
+                    IsVisible="{Binding HasLikeCount}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"
+                      Fill="{DynamicResource BiliOnSecondaryContainer}" Stretch="Uniform" Width="10" Height="10"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="{Binding LikeCountLabel}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnSecondaryContainer}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource BiliSecondaryContainer}" CornerRadius="8" Padding="9,5"
+                    IsVisible="{Binding HasCoinCount}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-9.5h5v3h-5zm0-2h5v1h-5z"
+                      Fill="{DynamicResource BiliOnSecondaryContainer}" Stretch="Uniform" Width="10" Height="10"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="{Binding CoinCountLabel}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnSecondaryContainer}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource BiliSecondaryContainer}" CornerRadius="8" Padding="9,5"
+                    IsVisible="{Binding HasFavoriteCount}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                      Fill="{DynamicResource BiliOnSecondaryContainer}" Stretch="Uniform" Width="10" Height="10"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="{Binding FavoriteCountLabel}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnSecondaryContainer}" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource BiliSecondaryContainer}" CornerRadius="8" Padding="9,5"
+                    IsVisible="{Binding HasShareCount}">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"
+                      Fill="{DynamicResource BiliOnSecondaryContainer}" Stretch="Uniform" Width="10" Height="10"
+                      VerticalAlignment="Center" />
+                <TextBlock Text="{Binding ShareCountLabel}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliOnSecondaryContainer}" />
+              </StackPanel>
+            </Border>
+          </WrapPanel>
         </StackPanel>
-      </StackPanel>
+      </Border>
 
-      <TextBlock Text="{Binding Description}" FontSize="12" LineHeight="18"
-                 Foreground="{DynamicResource M3TextSecondary}" MaxLines="2"
-                 TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
-
-      <WrapPanel Margin="0,2,0,0" ItemSpacing="6" LineSpacing="6" IsVisible="{Binding HasVideoStats}">
-        <Border Background="{DynamicResource M3PlayBadgeBg}" CornerRadius="8" Padding="10,5"
-                IsVisible="{Binding HasViewCount}">
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <Path Data="M8 5v14l11-7z" Fill="{DynamicResource M3PlayBadgeText}" Stretch="Uniform"
-                  Width="10" Height="10" VerticalAlignment="Center" />
-            <TextBlock Text="{Binding ViewCountLabel}" FontSize="11" FontWeight="SemiBold"
-                       Foreground="{DynamicResource M3PlayBadgeText}" />
-          </StackPanel>
-        </Border>
-        <Border Background="{DynamicResource M3BadgeBg}" CornerRadius="8" Padding="8,5"
-                IsVisible="{Binding HasLikeCount}">
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <Path Data="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"
-                  Fill="{DynamicResource M3BadgeText}" Stretch="Uniform" Width="10" Height="10"
-                  VerticalAlignment="Center" />
-            <TextBlock Text="{Binding LikeCountLabel}" FontSize="11" Foreground="{DynamicResource M3BadgeText}"
-                       FontWeight="Medium" />
-          </StackPanel>
-        </Border>
-        <Border Background="{DynamicResource M3BadgeBg}" CornerRadius="8" Padding="8,5"
-                IsVisible="{Binding HasCoinCount}">
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <Path Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-9.5h5v3h-5zm0-2h5v1h-5z"
-                  Fill="{DynamicResource M3BadgeText}" Stretch="Uniform" Width="10" Height="10"
-                  VerticalAlignment="Center" />
-            <TextBlock Text="{Binding CoinCountLabel}" FontSize="11" Foreground="{DynamicResource M3BadgeText}"
-                       FontWeight="Medium" />
-          </StackPanel>
-        </Border>
-        <Border Background="{DynamicResource M3BadgeBg}" CornerRadius="8" Padding="8,5"
-                IsVisible="{Binding HasFavoriteCount}">
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <Path Data="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
-                  Fill="{DynamicResource M3BadgeText}" Stretch="Uniform" Width="10" Height="10"
-                  VerticalAlignment="Center" />
-            <TextBlock Text="{Binding FavoriteCountLabel}" FontSize="11" Foreground="{DynamicResource M3BadgeText}"
-                       FontWeight="Medium" />
-          </StackPanel>
-        </Border>
-        <Border Background="{DynamicResource M3BadgeBg}" CornerRadius="8" Padding="8,5"
-                IsVisible="{Binding HasShareCount}">
-          <StackPanel Orientation="Horizontal" Spacing="5">
-            <Path Data="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"
-                  Fill="{DynamicResource M3BadgeText}" Stretch="Uniform" Width="10" Height="10"
-                  VerticalAlignment="Center" />
-            <TextBlock Text="{Binding ShareCountLabel}" FontSize="11" Foreground="{DynamicResource M3BadgeText}"
-                       FontWeight="Medium" />
-          </StackPanel>
-        </Border>
-      </WrapPanel>
+      <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource BiliSurfaceHigh}">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="16,10,0,10">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource BiliPrimary}" VerticalAlignment="Center">
+            <TextBlock Text="B" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource BiliOnPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="Bilibili" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BiliTextPrimary}"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="11"
+                   Foreground="{DynamicResource BiliTextSecondary}" VerticalAlignment="Center" Margin="8,8,16,8"
+                   IsVisible="{Binding HasPublishedText}" />
+      </Grid>
     </StackPanel>
   </Border>
 </UserControl>

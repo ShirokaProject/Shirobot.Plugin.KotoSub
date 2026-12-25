@@ -8,6 +8,7 @@ internal sealed class GitCards(string id, string label, Func<Uri, bool> matches)
 
     public IReadOnlyList<ICardRecipe> Recipes { get; } =
     [
+        new CardRecipe<GitEventCard>("release"),
         new CardRecipe<GitEventCard>("commit"),
         new CardRecipe<GitEventCard>("pull_request"),
         new CardRecipe<GitEventCard>("issue"),

@@ -3,19 +3,137 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.Bilibili.DynamicCard">
-  <Border Width="760" Background="#FFF7F8" CornerRadius="28" Padding="32">
-    <Border Background="White" CornerRadius="20" Padding="26" BoxShadow="0 6 20 0 #081E293B">
-      <StackPanel Spacing="18">
-        <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Text="Bilibili · 动态" FontSize="16" FontWeight="Bold" Foreground="#F43F5E" />
-          <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="12" Foreground="#94A3B8" />
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="BiliDSurfaceHigh" Color="#FCE8EE" />
+          <SolidColorBrush x:Key="BiliDSurfaceLow" Color="#FFF8FA" />
+          <SolidColorBrush x:Key="BiliDSurfaceHighest" Color="#F2DDE4" />
+          <SolidColorBrush x:Key="BiliDTextPrimary" Color="#2B1A20" />
+          <SolidColorBrush x:Key="BiliDTextSecondary" Color="#5C3F49" />
+          <SolidColorBrush x:Key="BiliDPrimary" Color="#BF3B65" />
+          <SolidColorBrush x:Key="BiliDOnPrimary" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="BiliDPrimaryContainer" Color="#FFD9E2" />
+          <SolidColorBrush x:Key="BiliDOnPrimaryContainer" Color="#3F0018" />
+          <LinearGradientBrush x:Key="BiliDCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#002B1A20" Offset="0" />
+            <GradientStop Color="#992B1A20" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="BiliDBadgeBackground" Color="#F0FFFFFF" />
+          <SolidColorBrush x:Key="BiliDBadgeBorder" Color="#80FFFFFF" />
+          <SolidColorBrush x:Key="BiliDBadgeText" Color="#2B1A20" />
+          <LinearGradientBrush x:Key="BiliDBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#FFD9E2" Offset="0" />
+            <GradientStop Color="#FCE8EE" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="BiliDSurfaceHigh" Color="#2A1B21" />
+          <SolidColorBrush x:Key="BiliDSurfaceLow" Color="#1F1519" />
+          <SolidColorBrush x:Key="BiliDSurfaceHighest" Color="#3A262E" />
+          <SolidColorBrush x:Key="BiliDTextPrimary" Color="#F7DDE5" />
+          <SolidColorBrush x:Key="BiliDTextSecondary" Color="#D9BBC5" />
+          <SolidColorBrush x:Key="BiliDPrimary" Color="#FFB1C8" />
+          <SolidColorBrush x:Key="BiliDOnPrimary" Color="#64102E" />
+          <SolidColorBrush x:Key="BiliDPrimaryContainer" Color="#8E1F46" />
+          <SolidColorBrush x:Key="BiliDOnPrimaryContainer" Color="#FFD9E2" />
+          <LinearGradientBrush x:Key="BiliDCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00000000" Offset="0" />
+            <GradientStop Color="#B3000000" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="BiliDBadgeBackground" Color="#CC2A1B21" />
+          <SolidColorBrush x:Key="BiliDBadgeBorder" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="BiliDBadgeText" Color="#FFF0F4" />
+          <LinearGradientBrush x:Key="BiliDBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#5A2234" Offset="0" />
+            <GradientStop Color="#1F1519" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Width="360" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource BiliDSurfaceHigh}">
+    <StackPanel>
+      <Border Height="190" IsVisible="{Binding HasCover}" ClipToBounds="True"
+              Background="{DynamicResource BiliDSurfaceHighest}">
+        <Grid>
+          <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+          <Border Background="{DynamicResource BiliDCoverFade}" VerticalAlignment="Bottom" Height="70" />
+          <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="8,5,10,5" CornerRadius="10"
+                  Background="{DynamicResource BiliDBadgeBackground}" BorderBrush="{DynamicResource BiliDBadgeBorder}"
+                  BorderThickness="0.75">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource BiliDPrimary}">
+                <TextBlock Text="B" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource BiliDOnPrimary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="Bilibili · 动态" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource BiliDBadgeText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
         </Grid>
-        <TextBlock Text="{Binding FeedName}" FontSize="14" FontWeight="SemiBold" Foreground="#334155" />
-        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" Foreground="#1E293B" TextWrapping="Wrap" />
-        <TextBlock Text="{Binding Description}" FontSize="16" Foreground="#475569" TextWrapping="Wrap" />
-        <Image Source="{Binding Cover}" Height="300" Stretch="UniformToFill" IsVisible="{Binding HasCover}" />
-        <TextBlock Text="{Binding TagsText}" FontSize="12" Foreground="#E11D48" />
-      </StackPanel>
-    </Border>
+      </Border>
+
+      <Border Height="104" IsVisible="{Binding NoCover}" Background="{DynamicResource BiliDBandGradient}">
+        <Grid Margin="16">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource BiliDPrimaryContainer}"
+                  HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="B" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource BiliDOnPrimaryContainer}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="Bilibili · 动态" FontSize="14" FontWeight="Bold"
+                       Foreground="{DynamicResource BiliDTextPrimary}" HorizontalAlignment="Right" />
+            <TextBlock Text="{Binding FeedName}" FontSize="11" Foreground="{DynamicResource BiliDTextSecondary}"
+                       HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Margin="0,-20,0,0" CornerRadius="20,20,0,0" Background="{DynamicResource BiliDSurfaceLow}">
+        <StackPanel Spacing="10" Margin="14,16,14,14">
+          <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasAuthor}">
+            <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource BiliDPrimaryContainer}"
+                    ClipToBounds="True">
+              <Grid>
+                <TextBlock Text="{Binding AuthorInitial}" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource BiliDOnPrimaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+              </Grid>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Text="{Binding FeedName}" FontSize="13" FontWeight="SemiBold"
+                         Foreground="{DynamicResource BiliDTextPrimary}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Text="{Binding SitePlatformName}" FontSize="11"
+                         Foreground="{DynamicResource BiliDTextSecondary}" />
+            </StackPanel>
+          </Grid>
+          <TextBlock Text="{Binding Title}" FontSize="16" LineHeight="22" FontWeight="Bold"
+                     Foreground="{DynamicResource BiliDTextPrimary}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="12" LineHeight="18"
+                     Foreground="{DynamicResource BiliDTextSecondary}" TextWrapping="Wrap" MaxLines="6"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasTags}" Text="{Binding TagsText}" FontSize="11" FontWeight="SemiBold"
+                     Foreground="{DynamicResource BiliDPrimary}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource BiliDSurfaceHigh}">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="16,10,0,10">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource BiliDPrimary}" VerticalAlignment="Center">
+            <TextBlock Text="B" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource BiliDOnPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="Bilibili · 动态" FontSize="12" FontWeight="SemiBold"
+                     Foreground="{DynamicResource BiliDTextPrimary}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="11"
+                   Foreground="{DynamicResource BiliDTextSecondary}" VerticalAlignment="Center" Margin="8,8,16,8"
+                   IsVisible="{Binding HasPublishedText}" />
+      </Grid>
+    </StackPanel>
   </Border>
 </UserControl>

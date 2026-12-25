@@ -3,81 +3,141 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.WordPress.WordPressArticleCard">
-  <Border Width="920" Background="{DynamicResource WpCardBg}"
-          BorderBrush="{DynamicResource WpCardBorder}" BorderThickness="1"
-          CornerRadius="24" Padding="34" ClipToBounds="True">
-    <Border.Resources>
-      <ResourceDictionary>
-        <ResourceDictionary.ThemeDictionaries>
-          <ResourceDictionary x:Key="Light">
-            <SolidColorBrush x:Key="WpCardBg" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="WpCardBorder" Color="#DCE5EF" />
-            <SolidColorBrush x:Key="WpTextPrimary" Color="#172B4D" />
-            <SolidColorBrush x:Key="WpTextSecondary" Color="#44546F" />
-            <SolidColorBrush x:Key="WpTextMuted" Color="#6B778C" />
-            <SolidColorBrush x:Key="WpBrandBg" Color="#EAF3FA" />
-            <SolidColorBrush x:Key="WpBrandText" Color="#21759B" />
-            <SolidColorBrush x:Key="WpMediaPlaceholder" Color="#F1F5F9" />
-          </ResourceDictionary>
-          <ResourceDictionary x:Key="Dark">
-            <SolidColorBrush x:Key="WpCardBg" Color="#1C2430" />
-            <SolidColorBrush x:Key="WpCardBorder" Color="#3B4758" />
-            <SolidColorBrush x:Key="WpTextPrimary" Color="#E6EDF5" />
-            <SolidColorBrush x:Key="WpTextSecondary" Color="#C4CFDD" />
-            <SolidColorBrush x:Key="WpTextMuted" Color="#98A6B8" />
-            <SolidColorBrush x:Key="WpBrandBg" Color="#1B3548" />
-            <SolidColorBrush x:Key="WpBrandText" Color="#78BCE0" />
-            <SolidColorBrush x:Key="WpMediaPlaceholder" Color="#2A3442" />
-          </ResourceDictionary>
-        </ResourceDictionary.ThemeDictionaries>
-      </ResourceDictionary>
-    </Border.Resources>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="WpSurfaceHigh" Color="#E8F1F8" />
+          <SolidColorBrush x:Key="WpSurfaceLow" Color="#F7FBFE" />
+          <SolidColorBrush x:Key="WpSurfaceHighest" Color="#DCE9F3" />
+          <SolidColorBrush x:Key="WpTextPrimary" Color="#102A43" />
+          <SolidColorBrush x:Key="WpTextSecondary" Color="#486581" />
+          <SolidColorBrush x:Key="WpPrimary" Color="#21759B" />
+          <SolidColorBrush x:Key="WpOnPrimary" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="WpPrimaryContainer" Color="#CDE8F6" />
+          <SolidColorBrush x:Key="WpOnPrimaryContainer" Color="#042F43" />
+          <LinearGradientBrush x:Key="WpCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00102A43" Offset="0" />
+            <GradientStop Color="#99102A43" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="WpBadgeBackground" Color="#F0FFFFFF" />
+          <SolidColorBrush x:Key="WpBadgeBorder" Color="#80FFFFFF" />
+          <SolidColorBrush x:Key="WpBadgeText" Color="#102A43" />
+          <LinearGradientBrush x:Key="WpBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#CDE8F6" Offset="0" />
+            <GradientStop Color="#E8F1F8" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="WpSurfaceHigh" Color="#16232E" />
+          <SolidColorBrush x:Key="WpSurfaceLow" Color="#1C2B38" />
+          <SolidColorBrush x:Key="WpSurfaceHighest" Color="#2A3E4E" />
+          <SolidColorBrush x:Key="WpTextPrimary" Color="#E3F0F8" />
+          <SolidColorBrush x:Key="WpTextSecondary" Color="#B5CADB" />
+          <SolidColorBrush x:Key="WpPrimary" Color="#7CC8EB" />
+          <SolidColorBrush x:Key="WpOnPrimary" Color="#033449" />
+          <SolidColorBrush x:Key="WpPrimaryContainer" Color="#154C66" />
+          <SolidColorBrush x:Key="WpOnPrimaryContainer" Color="#CDE8F6" />
+          <LinearGradientBrush x:Key="WpCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00000000" Offset="0" />
+            <GradientStop Color="#B3000000" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="WpBadgeBackground" Color="#CC16232E" />
+          <SolidColorBrush x:Key="WpBadgeBorder" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="WpBadgeText" Color="#F0F7FB" />
+          <LinearGradientBrush x:Key="WpBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#154C66" Offset="0" />
+            <GradientStop Color="#1C2B38" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
 
-    <StackPanel Spacing="24">
-      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="18">
-        <Border Width="78" Height="78" CornerRadius="20" Background="{DynamicResource WpMediaPlaceholder}"
-                ClipToBounds="True" IsVisible="{Binding HasAvatar}">
-          <Image Source="{Binding Avatar}" Stretch="UniformToFill" />
-        </Border>
-        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
-          <TextBlock Text="{Binding FeedName}" FontSize="22" FontWeight="SemiBold"
-                     Foreground="{DynamicResource WpTextPrimary}" TextWrapping="Wrap" />
-        </StackPanel>
-        <Border Grid.Column="2" Background="{DynamicResource WpBrandBg}" CornerRadius="12"
-                Padding="15,9" VerticalAlignment="Center">
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock Text="W" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource WpBrandText}" />
-            <TextBlock Text="WordPress" FontSize="15" FontWeight="SemiBold"
-                       Foreground="{DynamicResource WpBrandText}" VerticalAlignment="Center" />
-          </StackPanel>
-        </Border>
-      </Grid>
-
-      <TextBlock Text="{Binding Title}" FontSize="38" FontWeight="Bold" LineHeight="50"
-                 Foreground="{DynamicResource WpTextPrimary}" TextWrapping="Wrap" />
-
-      <StackPanel Orientation="Horizontal" Spacing="9" IsVisible="{Binding HasPublishedDate}">
-        <Path Data="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"
-              Fill="{DynamicResource WpTextMuted}" Stretch="Uniform" Width="17" Height="17"
-              VerticalAlignment="Center" />
-        <TextBlock Text="{Binding PublishedDateText}" FontSize="15" Foreground="{DynamicResource WpTextMuted}"
-                   VerticalAlignment="Center" />
-      </StackPanel>
-
-      <Border CornerRadius="18" Background="{DynamicResource WpMediaPlaceholder}"
-              ClipToBounds="True" IsVisible="{Binding HasCover}">
-        <Image Source="{Binding Cover}" MaxHeight="820" Stretch="Uniform" HorizontalAlignment="Center" />
+  <Border Width="360" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource WpSurfaceHigh}">
+    <StackPanel>
+      <Border Height="192" IsVisible="{Binding HasCover}" ClipToBounds="True"
+              Background="{DynamicResource WpSurfaceHighest}">
+        <Grid>
+          <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+          <Border Background="{DynamicResource WpCoverFade}" VerticalAlignment="Bottom" Height="72" />
+          <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="8,5,10,5" CornerRadius="10"
+                  Background="{DynamicResource WpBadgeBackground}" BorderBrush="{DynamicResource WpBadgeBorder}"
+                  BorderThickness="0.75">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource WpPrimary}">
+                <TextBlock Text="W" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource WpOnPrimary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="WordPress" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource WpBadgeText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Grid>
       </Border>
 
-      <TextBlock Text="{Binding Description}" FontSize="20" LineHeight="32"
-                 Foreground="{DynamicResource WpTextSecondary}" TextWrapping="Wrap" />
+      <Border Height="104" IsVisible="{Binding NoCover}" Background="{DynamicResource WpBandGradient}">
+        <Grid Margin="16">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource WpPrimaryContainer}"
+                  HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="W" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource WpOnPrimaryContainer}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="WordPress" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource WpTextPrimary}"
+                       HorizontalAlignment="Right" />
+            <TextBlock Text="{Binding FeedName}" FontSize="11" Foreground="{DynamicResource WpTextSecondary}"
+                       HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+          </StackPanel>
+        </Grid>
+      </Border>
 
-      <WrapPanel IsVisible="{Binding HasTags}" ItemSpacing="8" LineSpacing="8">
-        <Border Background="{DynamicResource WpBrandBg}" CornerRadius="10" Padding="12,7">
-          <TextBlock Text="{Binding TagsText}" FontSize="14" FontWeight="SemiBold"
-                     Foreground="{DynamicResource WpBrandText}" TextWrapping="Wrap" />
-        </Border>
-      </WrapPanel>
+      <Border Margin="0,-20,0,0" CornerRadius="20,20,0,0" Background="{DynamicResource WpSurfaceLow}">
+        <StackPanel Spacing="10" Margin="14,16,14,14">
+          <TextBlock Text="{Binding Title}" FontSize="16" LineHeight="22" FontWeight="SemiBold"
+                     Foreground="{DynamicResource WpTextPrimary}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="12" LineHeight="18"
+                     Foreground="{DynamicResource WpTextSecondary}" TextWrapping="Wrap" MaxLines="4"
+                     TextTrimming="CharacterEllipsis" />
+          <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasPublishedDate}">
+            <Path Data="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"
+                  Fill="{DynamicResource WpTextSecondary}" Stretch="Uniform" Width="12" Height="12"
+                  VerticalAlignment="Center" />
+            <TextBlock Text="{Binding PublishedDateText}" FontSize="11"
+                       Foreground="{DynamicResource WpTextSecondary}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock IsVisible="{Binding HasTags}" Text="{Binding TagsText}" FontSize="11" FontWeight="SemiBold"
+                     Foreground="{DynamicResource WpPrimary}" TextTrimming="CharacterEllipsis" />
+          <Grid IsVisible="{Binding HasAuthor}" ColumnDefinitions="Auto,*" Margin="0,2,0,0">
+            <Border Width="34" Height="34" CornerRadius="10" Background="{DynamicResource WpPrimaryContainer}"
+                    ClipToBounds="True">
+              <Grid>
+                <TextBlock Text="{Binding AuthorInitial}" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource WpOnPrimaryContainer}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+              </Grid>
+            </Border>
+            <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Text="{Binding FeedName}"
+                       FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource WpTextPrimary}"
+                       TextTrimming="CharacterEllipsis" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource WpSurfaceHigh}">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="16,10,0,10">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource WpPrimary}" VerticalAlignment="Center">
+            <TextBlock Text="W" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource WpOnPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="WordPress" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource WpTextPrimary}"
+                     VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="11"
+                   Foreground="{DynamicResource WpTextSecondary}" VerticalAlignment="Center" Margin="8,8,16,8"
+                   IsVisible="{Binding HasPublishedText}" />
+      </Grid>
     </StackPanel>
   </Border>
 </UserControl>

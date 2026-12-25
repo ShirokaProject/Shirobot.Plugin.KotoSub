@@ -54,6 +54,7 @@
 | `markdown_template` | 见文件 | Markdown 模板，可用 `{title}` `{description}` `{image}` `{feed}` `{feed_id}` `{published}` `{link}` `{link_button}` |
 | `allow_private_urls` | `false` | 允许订阅内网 / 本机地址 |
 | `user_agent` | 浏览器 UA | 抓取时使用的 User-Agent |
+| `proxy` | 空 | 访问订阅源、图片和卡片的代理地址（如 `http://127.0.0.1:7890`，支持 http/https/socks）；留空使用系统或环境变量代理 |
 | `last_seen_capacity` | `100` | 每个订阅源记住的已读条目数 |
 | `backoff_max_seconds` | `3600` | 抓取失败后重试间隔的上限 |
 

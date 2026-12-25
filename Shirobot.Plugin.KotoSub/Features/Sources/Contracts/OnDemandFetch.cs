@@ -16,9 +16,12 @@ internal sealed class OnDemandFetch(TargetRegistry feeds, TargetProgress progres
         var elapsed = Stopwatch.StartNew();
         try
         {
+            // Manual commands always need the entry list, so they must not send validators: a 304 would
+            // leave the reply with nothing to show even though the feed is reachable.
             var result = await sources.ForTarget(feed).FetchAsync(
-                new FetchRequest(feed.Key, feed.ETag, feed.LastModified, feed.ProviderState), cancellationToken);
+                new FetchRequest(feed.Key, null, null, feed.ProviderState), cancellationToken);
             progress.ApplyMetadata(feedId, result);
+            progress.SetValidators(feedId, result.ETag, result.LastModified);
             BotLog.Info($"[KotoSub] 手动抓取成功 feed={feedId} host={FeedUrl.HostOf(feed.Key)} " +
                         $"items={result.Items.Count} elapsed_ms={elapsed.ElapsedMilliseconds}");
             return result;

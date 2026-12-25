@@ -8,7 +8,7 @@ namespace Shirobot.Plugin.KotoSub.Features.Cards;
 
 internal static class DefaultCardStyles
 {
-    public static CardCatalog Create(HttpClient http) => new(
+    public static CardCatalog Create(Func<HttpClient> http) => new(
         [
             new BilibiliCards(new BilibiliVideoDetails(http)),
             new XCards(),

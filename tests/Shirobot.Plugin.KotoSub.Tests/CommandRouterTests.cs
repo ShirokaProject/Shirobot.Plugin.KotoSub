@@ -83,6 +83,18 @@ public sealed class CommandRouterTests : IDisposable
     }
 
     [Fact]
+    public async Task OwnerCanChangeProxySettingFromChat()
+    {
+        var owner = SubscriptionIsolationTests.Harness.Owner;
+
+        Assert.Contains("http://127.0.0.1:7890",
+            await _h.Say("#sub config proxy http://127.0.0.1:7890", sender: owner));
+        Assert.Contains("proxy", await _h.Say("#sub config", sender: owner));
+        Assert.Contains("值无效", await _h.Say("#sub config proxy not-a-proxy", sender: owner));
+        Assert.Contains("(系统默认)", await _h.Say("#sub config proxy off", sender: owner));
+    }
+
+    [Fact]
     public async Task PrivateChatUserManagesTheirOwnSubscriptions()
     {
         var reply = await _h.Say("#sub add https://example.test/feed mine", target: "42", sender: "42", group: false);

@@ -6,8 +6,8 @@ namespace Shirobot.Plugin.KotoSub.Tests;
 public sealed class SourceAndCardRoutingTests
 {
     private static readonly SourceCatalog Sources =
-        DefaultSources.Create(new RssFetcher(new HttpClient(), () => new KotoSubConfig()));
-    private static readonly CardCatalog Cards = DefaultCardStyles.Create(new HttpClient());
+        DefaultSources.Create(new RssFetcher(() => new HttpClient(), () => new KotoSubConfig()));
+    private static readonly CardCatalog Cards = DefaultCardStyles.Create(() => new HttpClient());
 
     [Theory]
     [InlineData("https://github.com/owner/repo", "https://github.com/owner/repo/commits.atom", "owner")]
@@ -69,6 +69,19 @@ public sealed class SourceAndCardRoutingTests
     }
 
     [Fact]
+    public void GitHubReleasesUseTheReleaseVariant()
+    {
+        var feed = new SubscriptionTarget { Id = "f", Key = "https://github.com/Tryanks/tcode/releases.atom" };
+        var item = Item("https://github.com/Tryanks/tcode/releases/tag/v0.6.4");
+        var info = Shirobot.Plugin.KotoSub.Features.Cards.Git.GitCardInfo.From(item);
+        var recipe = Cards.RecipeFor(Cards.StyleFor(feed, item), feed, item);
+
+        Assert.Equal("Release", info.EventType);
+        Assert.Equal("Tryanks/tcode", info.Repository);
+        Assert.Equal("release", recipe.VariantId);
+    }
+
+    [Fact]
     public void EveryStyleFallsBackToAnArticleCard()
     {
         var feed = new SubscriptionTarget { Id = "x", Key = "https://rsshub.example/feed" };
@@ -92,7 +105,7 @@ public sealed class SourceAndCardRoutingTests
     public async Task MissingRendererFallsBackToTextWithArticleLink()
     {
         using var http = new HttpClient();
-        var text = new ItemText(new ImageEmbedder(http), null, () => new KotoSubConfig { EnableRenderedCards = true });
+        var text = new ItemText(new ImageEmbedder(() => http), null, () => new KotoSubConfig { EnableRenderedCards = true });
         var segments = await text.BuildSegmentsAsync(
             new SubscriptionTarget { Id = "blog" }, Item("https://example.org/post"), false, CancellationToken.None);
         var body = Assert.Single(segments.OfType<TextSegment>()).Text;

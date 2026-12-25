@@ -18,8 +18,8 @@ internal sealed record CompositionOptions(
     Func<KotoSubConfig> Config,
     Action<KotoSubConfig> SaveConfig,
     Func<Task> Reload,
-    HttpClient Http,
-    HttpClient FeedHttp,
+    Func<HttpClient> Http,
+    Func<HttpClient> FeedHttp,
     StateStore Store,
     SubState State,
     IRenderContext? Render = null);
