@@ -17,8 +17,11 @@ internal sealed record GitCardInfo(
             segment.Equals("issues", StringComparison.OrdinalIgnoreCase) ||
             segment.Equals("commit", StringComparison.OrdinalIgnoreCase) ||
             segment.Equals("commits", StringComparison.OrdinalIgnoreCase) ||
-            segment.Equals("compare", StringComparison.OrdinalIgnoreCase));
+            segment.Equals("compare", StringComparison.OrdinalIgnoreCase) ||
+            segment.Equals("release", StringComparison.OrdinalIgnoreCase) ||
+            segment.Equals("releases", StringComparison.OrdinalIgnoreCase));
         var route = routeIndex >= 0 ? path[routeIndex].ToLowerInvariant() : string.Empty;
+        var isRelease = route is "release" or "releases";
         var isPullRequest = route is "pull" or "pulls" ||
                             item.Title.Contains("pull request", StringComparison.OrdinalIgnoreCase);
         var isIssue = route == "issues" ||
@@ -26,7 +29,8 @@ internal sealed record GitCardInfo(
         var isCommit = route is "commit" or "commits" or "compare" ||
                        item.Title.Contains("pushed to", StringComparison.OrdinalIgnoreCase);
 
-        var eventType = isPullRequest ? "Pull Request"
+        var eventType = isRelease ? "Release"
+            : isPullRequest ? "Pull Request"
             : isIssue ? "Issue"
             : isCommit ? "Commit"
             : "Git activity";
@@ -56,6 +60,7 @@ internal sealed record GitCardInfo(
 
     public string Variant => EventType switch
     {
+        "Release" => "release",
         "Pull Request" => "pull_request",
         "Issue" => "issue",
         "Commit" => "commit",

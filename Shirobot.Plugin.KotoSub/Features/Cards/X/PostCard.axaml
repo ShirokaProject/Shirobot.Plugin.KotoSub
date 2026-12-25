@@ -3,31 +3,89 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.X.PostCard">
-  <Border Width="920" Background="White" CornerRadius="22" Padding="34,34,34,64" BoxShadow="0 6 22 0 #081E293B">
-    <StackPanel Spacing="24">
-        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
-          <Border Width="44" Height="44" CornerRadius="12" Background="#F1F5F9">
-            <Path Data="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  Fill="#475569" Stretch="Uniform" Width="19" Height="19"
-                  HorizontalAlignment="Center" VerticalAlignment="Center" />
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="XCardBackground" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="XCardTextPrimary" Color="#0F1419" />
+          <SolidColorBrush x:Key="XCardTextSecondary" Color="#536471" />
+          <SolidColorBrush x:Key="XCardMuted" Color="#EFF3F4" />
+          <SolidColorBrush x:Key="XCardDivider" Color="#E1E8ED" />
+          <SolidColorBrush x:Key="XCardAccent" Color="#1D9BF0" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="XCardBackground" Color="#15202B" />
+          <SolidColorBrush x:Key="XCardTextPrimary" Color="#F7F9F9" />
+          <SolidColorBrush x:Key="XCardTextSecondary" Color="#8B98A5" />
+          <SolidColorBrush x:Key="XCardMuted" Color="#253341" />
+          <SolidColorBrush x:Key="XCardDivider" Color="#38444D" />
+          <SolidColorBrush x:Key="XCardAccent" Color="#1D9BF0" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Width="360" CornerRadius="18" Background="{DynamicResource XCardBackground}"
+          BorderBrush="{DynamicResource XCardDivider}" BorderThickness="1" Padding="16" ClipToBounds="True">
+    <StackPanel Spacing="12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource XCardMuted}">
+            <TextBlock Text="X" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource XCardTextPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
           </Border>
-          <TextBlock Grid.Column="1" Text="X / Twitter" FontSize="20" FontWeight="Bold" Foreground="#111827"
-                     VerticalAlignment="Center" />
-        </Grid>
-        <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
-          <Border Width="96" Height="96" CornerRadius="48" Background="#E2E8F0"
-                  ClipToBounds="True" IsVisible="{Binding HasAvatar}">
-            <Image Source="{Binding Avatar}" Stretch="UniformToFill" />
-          </Border>
-          <TextBlock Text="{Binding FeedName}" FontSize="23" FontWeight="Bold" Foreground="#1E293B"
-                     VerticalAlignment="Center" />
+          <TextBlock Text="X / Twitter" FontSize="13" FontWeight="SemiBold"
+                     Foreground="{DynamicResource XCardTextSecondary}" VerticalAlignment="Center" />
         </StackPanel>
-        <TextBlock Text="{Binding Title}" FontSize="44" FontWeight="SemiBold" Foreground="#1E293B"
-                   TextWrapping="Wrap" LineHeight="58" />
-        <TextBlock Text="{Binding Description}" FontSize="27" Foreground="#334155"
-                   TextWrapping="Wrap" LineHeight="40" />
-        <Image Source="{Binding Cover}" MaxHeight="760" MaxWidth="840" Stretch="Uniform"
-               HorizontalAlignment="Center" IsVisible="{Binding HasCover}" />
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" IsVisible="{Binding HasPublishedText}" FontSize="11"
+                   Foreground="{DynamicResource XCardTextSecondary}" VerticalAlignment="Center" />
+      </Grid>
+
+      <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding HasAuthor}">
+        <Border Width="42" Height="42" CornerRadius="21" Background="{DynamicResource XCardMuted}" ClipToBounds="True">
+          <Grid>
+            <TextBlock Text="{Binding AuthorInitial}" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource XCardTextPrimary}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <Image Source="{Binding Avatar}" Stretch="UniformToFill" IsVisible="{Binding HasAvatar}" />
+          </Grid>
+        </Border>
+        <StackPanel VerticalAlignment="Center" Spacing="1">
+          <TextBlock Text="{Binding AuthorName}" FontSize="14" FontWeight="Bold"
+                     Foreground="{DynamicResource XCardTextPrimary}" TextTrimming="CharacterEllipsis" MaxWidth="240" />
+          <TextBlock Text="{Binding FeedName}" FontSize="12" Foreground="{DynamicResource XCardTextSecondary}"
+                     TextTrimming="CharacterEllipsis" MaxWidth="240" />
+        </StackPanel>
+      </StackPanel>
+
+      <Border Height="220" CornerRadius="12" Background="{DynamicResource XCardMuted}" ClipToBounds="True"
+              IsVisible="{Binding HasCover}">
+        <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+      </Border>
+
+      <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" LineHeight="21"
+                 Foreground="{DynamicResource XCardTextPrimary}" TextWrapping="Wrap" MaxLines="3"
+                 TextTrimming="CharacterEllipsis" />
+      <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="13" LineHeight="19"
+                 Foreground="{DynamicResource XCardTextPrimary}" TextWrapping="Wrap" MaxLines="8"
+                 TextTrimming="CharacterEllipsis" />
+      <TextBlock IsVisible="{Binding HasTags}" Text="{Binding TagsText}" FontSize="11" FontWeight="SemiBold"
+                 Foreground="{DynamicResource XCardAccent}" TextTrimming="CharacterEllipsis" />
+
+      <Border Height="1" Background="{DynamicResource XCardDivider}" />
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource XCardMuted}">
+            <TextBlock Text="X" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource XCardTextPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="{Binding FeedName}" FontSize="12" FontWeight="SemiBold"
+                     Foreground="{DynamicResource XCardTextPrimary}" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis" MaxWidth="220" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding SitePlatformName}" FontSize="11"
+                   Foreground="{DynamicResource XCardTextSecondary}" VerticalAlignment="Center" />
+      </Grid>
     </StackPanel>
   </Border>
 </UserControl>

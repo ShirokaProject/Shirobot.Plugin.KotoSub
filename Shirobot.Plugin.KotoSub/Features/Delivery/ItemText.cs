@@ -29,9 +29,9 @@ internal sealed class ItemText(ImageEmbedder images, CardRenderer? cards, Func<K
 
         if (config().EnableRenderedCards && cards is not null)
         {
-            var png = await cards.TryRenderAsync(feed, item, includeImage, cancellationToken).ConfigureAwait(false);
-            if (png is { Length: > 0 })
-                return [new ImageSegment("base64://" + Convert.ToBase64String(png)), new TextSegment("\n" + tail)];
+            var card = await cards.TryRenderAsync(feed, item, includeImage, cancellationToken).ConfigureAwait(false);
+            if (card is { Bytes.Length: > 0 })
+                return [new ImageSegment("base64://" + Convert.ToBase64String(card.Bytes)), new TextSegment("\n" + tail)];
         }
 
         ImageSegment? picture = null;

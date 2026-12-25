@@ -3,37 +3,149 @@
              xmlns:vm="clr-namespace:Shirobot.Plugin.KotoSub.Features.Cards"
              x:DataType="vm:CardViewModel"
              x:Class="Shirobot.Plugin.KotoSub.Features.Cards.Git.GitEventCard">
-  <Border Width="920" Background="White" CornerRadius="22" Padding="34" BoxShadow="0 6 22 0 #081E293B">
-    <StackPanel Spacing="20">
-      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
-        <Border Width="44" Height="44" CornerRadius="12" Background="#F1F5F9">
-          <TextBlock Text="&lt;/&gt;" FontSize="17" FontWeight="Bold" Foreground="#334155"
-                     HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
-        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
-          <TextBlock Text="{Binding SourceName}" FontSize="18" FontWeight="Bold" Foreground="#1E293B" />
-          <TextBlock Text="{Binding GitRepositoryText}" FontSize="14" Foreground="#64748B" />
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="GitSurfaceHigh" Color="#EEF2F5" />
+          <SolidColorBrush x:Key="GitSurfaceLow" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="GitSurfaceHighest" Color="#E1E8EE" />
+          <SolidColorBrush x:Key="GitTextPrimary" Color="#15202B" />
+          <SolidColorBrush x:Key="GitTextSecondary" Color="#4B5563" />
+          <SolidColorBrush x:Key="GitPrimary" Color="#1F883D" />
+          <SolidColorBrush x:Key="GitOnPrimary" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="GitPrimaryContainer" Color="#C6F6D5" />
+          <SolidColorBrush x:Key="GitOnPrimaryContainer" Color="#00391A" />
+          <SolidColorBrush x:Key="GitSecondaryContainer" Color="#E3E9F0" />
+          <SolidColorBrush x:Key="GitOnSecondaryContainer" Color="#1B2530" />
+          <LinearGradientBrush x:Key="GitCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#0015202B" Offset="0" />
+            <GradientStop Color="#9915202B" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="GitBadgeBackground" Color="#F0FFFFFF" />
+          <SolidColorBrush x:Key="GitBadgeBorder" Color="#80FFFFFF" />
+          <SolidColorBrush x:Key="GitBadgeText" Color="#15202B" />
+          <LinearGradientBrush x:Key="GitBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#D8F3E2" Offset="0" />
+            <GradientStop Color="#E3E9F0" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="GitSurfaceHigh" Color="#1F2630" />
+          <SolidColorBrush x:Key="GitSurfaceLow" Color="#151B22" />
+          <SolidColorBrush x:Key="GitSurfaceHighest" Color="#2A333F" />
+          <SolidColorBrush x:Key="GitTextPrimary" Color="#E6EDF3" />
+          <SolidColorBrush x:Key="GitTextSecondary" Color="#A5B2C0" />
+          <SolidColorBrush x:Key="GitPrimary" Color="#7EE2A0" />
+          <SolidColorBrush x:Key="GitOnPrimary" Color="#00391A" />
+          <SolidColorBrush x:Key="GitPrimaryContainer" Color="#1F5C35" />
+          <SolidColorBrush x:Key="GitOnPrimaryContainer" Color="#C6F6D5" />
+          <SolidColorBrush x:Key="GitSecondaryContainer" Color="#2A3440" />
+          <SolidColorBrush x:Key="GitOnSecondaryContainer" Color="#DDE7F2" />
+          <LinearGradientBrush x:Key="GitCoverFade" StartPoint="0%,0%" EndPoint="0%,100%">
+            <GradientStop Color="#00000000" Offset="0" />
+            <GradientStop Color="#B3000000" Offset="1" />
+          </LinearGradientBrush>
+          <SolidColorBrush x:Key="GitBadgeBackground" Color="#CC1F2630" />
+          <SolidColorBrush x:Key="GitBadgeBorder" Color="#40FFFFFF" />
+          <SolidColorBrush x:Key="GitBadgeText" Color="#F0F6FC" />
+          <LinearGradientBrush x:Key="GitBandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#1F3A2B" Offset="0" />
+            <GradientStop Color="#1B2630" Offset="1" />
+          </LinearGradientBrush>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <Border Width="360" CornerRadius="20" ClipToBounds="True" Background="{DynamicResource GitSurfaceHigh}">
+    <StackPanel>
+      <Border Height="192" IsVisible="{Binding HasCover}" ClipToBounds="True"
+              Background="{DynamicResource GitSurfaceHighest}">
+        <Grid>
+          <Image Source="{Binding Cover}" Stretch="UniformToFill" />
+          <Border Background="{DynamicResource GitCoverFade}" VerticalAlignment="Bottom" Height="72" />
+          <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Padding="8,5,10,5" CornerRadius="10"
+                  Background="{DynamicResource GitBadgeBackground}" BorderBrush="{DynamicResource GitBadgeBorder}"
+                  BorderThickness="0.75">
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <Border Width="18" Height="18" CornerRadius="9" Background="{DynamicResource GitPrimary}">
+                <TextBlock Text="&lt;/&gt;" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource GitOnPrimary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <TextBlock Text="{Binding SourceName}" FontSize="11" FontWeight="SemiBold"
+                         Foreground="{DynamicResource GitBadgeText}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <Border Height="104" IsVisible="{Binding NoCover}" Background="{DynamicResource GitBandGradient}">
+        <Grid Margin="16">
+          <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource GitPrimaryContainer}"
+                  HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="&lt;/&gt;" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource GitOnPrimaryContainer}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="2">
+            <TextBlock Text="{Binding GitRepositoryText}" IsVisible="{Binding HasGitRepository}" FontSize="14"
+                       FontWeight="Bold" Foreground="{DynamicResource GitTextPrimary}" HorizontalAlignment="Right"
+                       TextTrimming="CharacterEllipsis" MaxWidth="230" />
+            <TextBlock Text="{Binding SourceName}" IsVisible="{Binding NoGitRepository}" FontSize="14"
+                       FontWeight="Bold" Foreground="{DynamicResource GitTextPrimary}" HorizontalAlignment="Right" />
+            <TextBlock Text="{Binding SourceName}" IsVisible="{Binding HasGitRepository}" FontSize="11"
+                       Foreground="{DynamicResource GitTextSecondary}" HorizontalAlignment="Right" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Margin="0,-20,0,0" CornerRadius="20,20,0,0" Background="{DynamicResource GitSurfaceLow}">
+        <StackPanel Spacing="10" Margin="14,16,14,14">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Border Background="{DynamicResource GitPrimaryContainer}" CornerRadius="8" Padding="9,4">
+              <StackPanel Orientation="Horizontal" Spacing="5">
+                <Path Data="M6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 14a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm12-7a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM6 7v10"
+                      Stroke="{DynamicResource GitOnPrimaryContainer}" StrokeThickness="1.6" Stretch="Uniform"
+                      Width="12" Height="12" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding GitEventTypeText}" FontSize="11" FontWeight="SemiBold"
+                           Foreground="{DynamicResource GitOnPrimaryContainer}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Border>
+            <Border Background="{DynamicResource GitSecondaryContainer}" CornerRadius="8" Padding="9,4"
+                    IsVisible="{Binding HasGitStatus}">
+              <TextBlock Text="{Binding GitStatusText}" FontSize="11" FontWeight="Bold"
+                         Foreground="{DynamicResource GitOnSecondaryContainer}" VerticalAlignment="Center" />
+            </Border>
+          </StackPanel>
+
+          <TextBlock Text="{Binding Title}" FontSize="16" LineHeight="22" FontWeight="SemiBold"
+                     Foreground="{DynamicResource GitTextPrimary}" TextWrapping="Wrap" MaxLines="3"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock IsVisible="{Binding HasDescription}" Text="{Binding Description}" FontSize="12" LineHeight="18"
+                     Foreground="{DynamicResource GitTextSecondary}" TextWrapping="Wrap" MaxLines="5"
+                     TextTrimming="CharacterEllipsis" />
+          <Border IsVisible="{Binding HasGitReference}" Background="{DynamicResource GitSecondaryContainer}"
+                  CornerRadius="7" Padding="8,4" HorizontalAlignment="Left">
+            <TextBlock Text="{Binding GitReferenceText}" FontSize="11" FontFamily="Consolas"
+                       Foreground="{DynamicResource GitOnSecondaryContainer}" />
+          </Border>
+          <TextBlock IsVisible="{Binding HasPublishedDate}" Text="{Binding PublishedDateText}" FontSize="11"
+                     Foreground="{DynamicResource GitTextSecondary}" />
         </StackPanel>
-        <Border Grid.Column="2" Background="#F1F5F9" CornerRadius="10" Padding="11,6"
-                VerticalAlignment="Center">
-          <TextBlock Text="{Binding GitEventTypeText}" FontSize="13" FontWeight="SemiBold" Foreground="#475569" />
-        </Border>
-        <Border Grid.Column="3" Background="#F1F5F9" CornerRadius="10" Padding="11,6"
-                VerticalAlignment="Center" IsVisible="{Binding HasGitStatus}">
-          <TextBlock Text="{Binding GitStatusText}" FontSize="13" FontWeight="Bold" Foreground="#475569" />
-        </Border>
-      </Grid>
+      </Border>
 
-      <TextBlock Text="{Binding Title}" FontSize="27" FontWeight="Bold" Foreground="#111827"
-                 TextWrapping="Wrap" LineHeight="36" />
-      <TextBlock Text="{Binding Description}" FontSize="17" Foreground="#475569"
-                 TextWrapping="Wrap" MaxLines="7" TextTrimming="CharacterEllipsis" LineHeight="25" />
-
-      <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-        <TextBlock Text="{Binding GitReferenceText}" FontSize="14" FontFamily="Consolas"
-                   Foreground="#64748B" VerticalAlignment="Center" IsVisible="{Binding HasGitReference}" />
-        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="13" Foreground="#94A3B8"
-                   VerticalAlignment="Center" />
+      <Grid ColumnDefinitions="*,Auto" Background="{DynamicResource GitSurfaceHigh}">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="16,10,0,10">
+          <Border Width="18" Height="18" CornerRadius="5" Background="{DynamicResource GitPrimary}" VerticalAlignment="Center">
+            <TextBlock Text="&lt;/&gt;" FontSize="8" FontWeight="Bold" Foreground="{DynamicResource GitOnPrimary}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="{Binding SourceName}" FontSize="12" FontWeight="SemiBold"
+                     Foreground="{DynamicResource GitTextPrimary}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" Text="{Binding PublishedText}" FontSize="11"
+                   Foreground="{DynamicResource GitTextSecondary}" VerticalAlignment="Center" Margin="8,8,16,8"
+                   IsVisible="{Binding HasPublishedText}" />
       </Grid>
     </StackPanel>
   </Border>

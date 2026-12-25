@@ -12,7 +12,7 @@ internal sealed class CardRenderer(IRenderContext? renderer, CardCatalog catalog
     /// <summary>True when the card already prints the feed's name and icon.</summary>
     public bool RendersFeedMetadata(SubscriptionTarget feed, UpdateEvent item) => catalog.StyleFor(feed, item).RendersFeedMetadata;
 
-    public async Task<byte[]?> TryRenderAsync(
+    public async Task<RenderedCard?> TryRenderAsync(
         SubscriptionTarget feed, UpdateEvent item, bool includeCover, CancellationToken cancellationToken)
     {
         if (renderer is not IAvaloniaRenderContext avalonia)
@@ -65,7 +65,8 @@ internal sealed class CardRenderer(IRenderContext? renderer, CardCatalog catalog
                         .ConfigureAwait(false)
                     : null
             };
-            return await recipe.RenderAsync(avalonia, model, cancellationToken).ConfigureAwait(false);
+            var png = await recipe.RenderAsync(avalonia, model, cancellationToken).ConfigureAwait(false);
+            return await RenderedCardCompression.TryCompressAsync(png, cancellationToken).ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

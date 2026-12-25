@@ -69,6 +69,19 @@ public sealed class SourceAndCardRoutingTests
     }
 
     [Fact]
+    public void GitHubReleasesUseTheReleaseVariant()
+    {
+        var feed = new SubscriptionTarget { Id = "f", Key = "https://github.com/Tryanks/tcode/releases.atom" };
+        var item = Item("https://github.com/Tryanks/tcode/releases/tag/v0.6.4");
+        var info = Shirobot.Plugin.KotoSub.Features.Cards.Git.GitCardInfo.From(item);
+        var recipe = Cards.RecipeFor(Cards.StyleFor(feed, item), feed, item);
+
+        Assert.Equal("Release", info.EventType);
+        Assert.Equal("Tryanks/tcode", info.Repository);
+        Assert.Equal("release", recipe.VariantId);
+    }
+
+    [Fact]
     public void EveryStyleFallsBackToAnArticleCard()
     {
         var feed = new SubscriptionTarget { Id = "x", Key = "https://rsshub.example/feed" };
