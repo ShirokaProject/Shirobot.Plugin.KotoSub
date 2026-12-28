@@ -10,10 +10,11 @@ namespace Shirobot.Plugin.KotoSub;
 [BotPlugin(
     "Shirobot.Plugin.KotoSub",
     Name = "KotoSub",
-    Version = "0.3.2",
+    Version = "0.3.3",
     Description = "订阅推送插件，支持 RSS / Atom 等订阅源。",
     Author = "PVPGOOD",
     GithubRepo = "ShirokaProject/Shirobot.Plugin.KotoSub",
+    Models = [],
     Category = PluginCategory.Integration,
     SharedAssemblies = "ShiroBot.Model.QQ")]
 public sealed class KotoSubPlugin : PluginBase<KotoSubConfig>

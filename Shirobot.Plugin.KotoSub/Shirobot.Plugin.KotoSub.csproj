@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.3.2</Version>
-    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.3.3</Version>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -11,7 +11,7 @@
     <ShiroBotPluginSharedAssemblies>ShiroBot.Model.QQ;ShiroBot.Model.Discord;ShiroBot.Model.Telegram</ShiroBotPluginSharedAssemblies>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="ShiroBot.SDK" Version="1.0.1" />
+    <PackageReference Include="ShiroBot.SDK" Version="1.0.7" />
     <Content Include="Assets\config.toml" CopyToOutputDirectory="PreserveNewest" TargetPath="config.toml" />
   </ItemGroup>
   <ItemGroup>
